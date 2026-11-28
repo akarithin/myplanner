@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7fb">
+  <title>Bloom — Digital Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main id="authScreen" class="auth-wrap">
+    <section class="auth-card">
+      <div class="brand-mark">✿</div>
+      <p class="eyebrow">YOUR LITTLE SPACE TO GROW</p>
+      <h1>Bloom <span>planner</span></h1>
+      <p class="muted">Small steps, lovely progress.</p>
+      <form id="authForm">
+        <label>Email address<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" required minlength="6"></label>
+        <button class="primary full" id="signInBtn">Log in</button>
+        <button class="secondary full" id="signUpBtn" type="button">Create account</button>
+      </form>
+      <button class="text-button" id="forgotBtn" type="button">Forgot password?</button>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+      <p class="tiny">Your planner is private to your account when Supabase is connected.</p>
+    </section>
+  </main>
+
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <a class="brand" href="#"><span>✿</span> bloom</a>
+      <div class="top-actions"><span id="userEmail" class="muted small"></span><button class="soft-button" id="logoutBtn">Log out</button></div>
+    </header>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="welcome-card">
+          <div class="sun">☀️</div><p class="eyebrow">HELLO, PLANNER</p>
+          <h2>Make today<br>meaningful.</h2>
+          <p class="muted small">One gentle step at a time.</p>
+        </div>
+        <nav class="nav-tabs" aria-label="Planner views">
+          <button class="nav-tab active" data-view="daily">☀️ Daily</button>
+          <button class="nav-tab" data-view="weekly">🌷 Weekly</button>
+          <button class="nav-tab" data-view="monthly">🗓️ Monthly</button>
+        </nav>
+        <div class="tree-card">
+          <p class="eyebrow">YOUR GROWING GARDEN</p>
+          <div id="tree" class="tree-stage" aria-label="A tiny bean seedling">🫘</div>
+          <h3 id="treeStage">A little bean</h3>
+          <p id="treeHint" class="muted small">Complete tasks to help your tree grow.</p>
+          <div class="progress-track"><div id="growthBar"></div></div>
+          <p class="tiny"><span id="doneCount">0</span> tasks completed · <span id="growthLabel">0%</span> growth</p>
+          <a class="garden-link" href="garden.html">Open my garden ↗</a>
+        </div>
+      </aside>
+
+      <section class="planner">
+        <div class="page-heading">
+          <div><p class="eyebrow" id="viewEyebrow">YOUR DAY, YOUR WAY</p><h1 id="viewTitle">Daily planner</h1><p class="muted" id="todayLabel"></p></div>
+          <div class="date-controls"><button class="round-button" id="prevDate" aria-label="Previous date">‹</button><input type="date" id="selectedDate"><button class="round-button" id="nextDate" aria-label="Next date">›</button><button class="soft-button" id="todayBtn">Today</button></div>
+        </div>
+        <div id="dailyView">
+          <div class="quote-card"><span>🌼</span><div><strong>A kind reminder</strong><p>Progress, not perfection. You can edit any date, including days in the past.</p></div></div>
+          <div class="add-task-card">
+            <h3>Add a little task</h3>
+            <form id="taskForm" class="task-entry">
+              <input id="taskTitle" placeholder="What would you like to do?" maxlength="140" required>
+              <select id="taskCategory"><option>Personal</option><option>Work</option><option>Study</option><option>Health</option><option>Other</option></select>
+              <input id="taskTime" type="time" aria-label="Task time">
+              <input id="taskUrl" type="url" placeholder="Lesson / task link (optional)">
+              <button class="primary">＋ Add task</button>
+            </form>
+          </div>
+          <div class="task-heading"><h2>Today's little steps</h2><span class="pill" id="taskSummary">0 tasks</span></div>
+          <div id="taskList" class="task-list"></div>
+        </div>
+        <div id="weeklyView" class="hidden"></div>
+        <div id="monthlyView" class="hidden"></div>
+        <footer>Made with ♡ · Your pace is the right pace.</footer>
+      </section>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

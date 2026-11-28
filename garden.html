@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Blooming Garden</title><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+.garden-page{min-height:100vh;display:grid;place-items:center;padding:25px;background:radial-gradient(circle at 15% 20%,#fbe6ef 0,transparent 30%),radial-gradient(circle at 90% 85%,#e8e4fa 0,transparent 32%),#fff9fc}.garden-card{width:min(650px,100%);text-align:center;padding:40px 28px;background:#ffffffdc;border:1px solid white;border-radius:32px;box-shadow:var(--shadow)}.garden-art{font-size:clamp(90px,20vw,160px);line-height:1.5;animation:sway 3s ease-in-out infinite;transform-origin:bottom center}.garden-card h1{font:700 34px Quicksand}.garden-card p{color:var(--muted)}.garden-card .progress-track{max-width:360px;margin:22px auto}.garden-card .soft-button{display:inline-block;text-decoration:none;margin-top:18px}@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+</style></head><body><main class="garden-page"><section class="garden-card"><p class="eyebrow">YOUR LITTLE WINS ARE GROWING</p><h1>Welcome to your garden 🌸</h1><div class="garden-art" id="gardenTree">🫘</div><h2 id="gardenStage">A little bean</h2><p id="gardenMessage">Complete your first task and watch your tree grow.</p><div class="progress-track"><div id="gardenProgress"></div></div><p><strong id="gardenCount">0</strong> completed tasks · <span id="gardenPercent">0%</span> growth</p><a class="soft-button" href="index.html">← Back to my planner</a></section></main>
+<script>
+const URL="YOUR_SUPABASE_PROJECT_URL",KEY="YOUR_SUPABASE_ANON_PUBLIC_KEY";
+const ready=URL.startsWith("https://")&&!URL.includes("YOUR_")&&!KEY.includes("YOUR_");
+(async()=>{if(!ready){document.getElementById("gardenMessage").textContent="Connect Supabase in app.js and garden.html to view your saved progress.";return}
+const sb=window.supabase.createClient(URL,KEY);const {data:{session}}=await sb.auth.getSession();
+if(!session){document.getElementById("gardenMessage").textContent="Please log in from the planner first.";return}
+const {data,error}=await sb.from("planner_tasks").select("completed").eq("user_id",session.user.id).eq("completed",true);
+if(error){document.getElementById("gardenMessage").textContent=error.message;return}
+const n=data.length,stages=[["🫘","A little bean","Your journey begins with one small step."],["🌱","Tiny sprout","Your first leaves are opening."],["🌿","Growing plant","Your consistency is taking root."],["🪴","Little tree","Your little plant is getting stronger."],["🌳","Blooming tree","Look at what your small steps have grown!"]];
+const level=Math.min(4,Math.floor(n/3)),pct=Math.min(100,Math.round(n/12*100));
+document.getElementById("gardenTree").textContent=stages[level][0];document.getElementById("gardenStage").textContent=stages[level][1];document.getElementById("gardenMessage").textContent=stages[level][2];document.getElementById("gardenCount").textContent=n;document.getElementById("gardenPercent").textContent=pct+"%";document.getElementById("gardenProgress").style.width=pct+"%";
+})();
+</script></body></html>
